@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f8fc">
   <meta name="description" content="A bright, welcoming place to learn, practice, and stay curious.">
-  <title>KMATHS — Mathematics made friendly</title>
+  <title>KAMATHS — Mathematics made friendly</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
@@ -47,8 +47,8 @@
     }
     .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .brand { display: inline-flex; align-items: center; gap: 10px; font: 800 20px Manrope, sans-serif; letter-spacing: -.8px; }
-    .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; color: white; background: var(--purple); border-radius: 12px; box-shadow: 0 6px 15px #7657ee48; }
-    .brand-mark svg { width: 21px; }
+    .brand-mark { position: relative; width: 35px; height: 35px; overflow: hidden; background: #f2f6fa; border-radius: 12px; box-shadow: 0 6px 15px #7657ee48; }
+    .brand-mark img { position: absolute; top: 50%; left: 50%; width: 350%; height: 350%; max-width: none; object-fit: cover; transform: translate(-50%, -50%); }
     .nav-links { display: flex; align-items: center; gap: 28px; color: #626c83; font-size: 13px; font-weight: 700; }
     .nav-links a:hover { color: var(--purple); }
     .nav-cta { padding: 11px 17px; color: white; background: var(--ink); border-radius: 12px; font-size: 13px; font-weight: 700; transition: transform .2s, background .2s; }
@@ -83,13 +83,8 @@
     .art-card { position: relative; width: min(375px, 90%); padding: 20px; background: white; border: 1px solid #f0eff7; border-radius: 25px; box-shadow: 0 28px 70px #33325e18; transform: rotate(-2deg); }
     .art-card-top { display: flex; align-items: center; justify-content: space-between; color: #8d95a8; font-size: 11px; font-weight: 700; }
     .art-card-top strong { color: var(--ink); font-size: 13px; }
-    .lesson-illustration { position: relative; display: flex; height: 185px; align-items: center; justify-content: center; overflow: hidden; margin: 18px 0; background: #eeeaff; border-radius: 18px; }
-    .lesson-illustration::before, .lesson-illustration::after { position: absolute; content: ""; border-radius: 50%; }
-    .lesson-illustration::before { width: 150px; height: 150px; right: -24px; top: -30px; background: #d7cdfd; }
-    .lesson-illustration::after { width: 100px; height: 100px; left: -20px; bottom: -30px; background: #c9f1e2; }
-    .book { position: relative; z-index: 1; width: 106px; height: 122px; display: grid; place-items: center; color: white; background: linear-gradient(145deg, #8971f3, #6244d8); border-radius: 9px 14px 14px 9px; box-shadow: 9px 8px 0 #5138b8; transform: rotate(7deg); }
-    .book svg { width: 46px; }
-    .floating-star { position: absolute; z-index: 2; right: 74px; top: 25px; color: #f0b52f; font-size: 27px; }
+    .lesson-illustration { height: 185px; overflow: hidden; margin: 18px 0; background: #eeeaff; border-radius: 18px; }
+    .lesson-illustration img { width: 100%; height: 100%; object-fit: cover; }
     .art-card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
     .art-card-bottom strong { display: block; margin-bottom: 5px; font-size: 14px; }
     .art-card-bottom span { color: #939bad; font-size: 11px; }
@@ -146,6 +141,15 @@
     .quiz-option.incorrect { color: #9a5144; background: #fff0ec; border-color: #ffd2c6; opacity: 1; }
     .quiz-feedback { margin: 11px 0 0 !important; color: #55627a !important; font-size: 11px !important; }
     .quiz-feedback[hidden] { display: none; }
+
+    .articles-section { background: #fbfbfe; }
+    .article-list { display: grid; max-width: 860px; gap: 18px; }
+    .article-card { padding: 25px; background: white; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 10px 30px #39335c08; }
+    .article-card time { display: block; margin-bottom: 10px; color: var(--purple); font-size: 11px; font-weight: 800; }
+    .article-card h3 { margin-bottom: 9px; font: 800 20px/1.35 Manrope, sans-serif; letter-spacing: -.5px; }
+    .article-summary { margin-bottom: 14px; color: #626d81; font-size: 14px; line-height: 1.7; }
+    .article-body { margin: 0; color: #46516a; font-size: 14px; line-height: 1.8; white-space: pre-line; }
+    .article-empty { margin: 0; color: var(--muted); font-size: 14px; }
 
     .revision-section { background: #f2f1ff; }
     .grade-tabs { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 18px; }
@@ -350,7 +354,6 @@
     .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 15px; color: #9299a9; font-size: 11px; }
     .footer-row .brand { color: var(--ink); font-size: 15px; }
     .footer-row .brand-mark { width: 27px; height: 27px; border-radius: 9px; }
-    .footer-row .brand-mark svg { width: 16px; }
     .footer-admin-trigger { cursor: default; }
     .detail-page { min-height: 65vh; padding: 66px 0 80px; }
     .detail-page[hidden] { display: none; }
@@ -359,6 +362,8 @@
     .detail-page h1 { max-width: 760px; font-size: clamp(36px, 5vw, 54px); }
     .detail-page .video-grid { margin-top: 30px; }
     .detail-page .revision-card { margin-top: 24px; }
+    .topic-group { margin-top: 32px; }
+    .topic-group h2 { margin-bottom: 14px; font-size: 23px; }
     .admin-overlay { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: #17213a9c; }
     .admin-overlay[hidden] { display: none; }
     .admin-panel { width: min(820px, 100%); max-height: min(90vh, 900px); overflow: auto; padding: 25px; background: white; border-radius: 20px; box-shadow: 0 25px 80px #11182b55; }
@@ -472,15 +477,14 @@
 <body>
   <header class="topbar">
     <nav class="nav wrap" aria-label="Main navigation">
-      <a class="brand" href="index.html#home" aria-label="KMATHS home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 14 9l5.5 2-5.5 2-2 5.5L10 13l-5.5-2L10 9l2-5.5Z" fill="currentColor"/><path d="m19 16 .9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16Z" fill="currentColor"/></svg>
-        </span>
-        KMATHS<span style="color:var(--purple)">.</span>
+      <a class="brand" href="index.html#home" aria-label="KAMATHS home">
+        <span class="brand-mark" aria-hidden="true"><img src="images/logo.jpg" alt=""></span>
+        KAMATHS<span style="color:var(--purple)">.</span>
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
       <div class="nav-links" id="navLinks">
         <a href="index.html#lessons">Mini lessons</a>
+        <a href="index.html#articles">Articles</a>
         <a href="index.html#revision">Revision</a>
         <a href="index.html#play">Brain break</a>
         <a href="index.html#games">Games</a>
@@ -495,7 +499,7 @@
     <section class="hero wrap" id="home">
       <div class="hero-grid">
         <div>
-          <div class="eyebrow"><span class="spark">✳</span> Mathematics made friendly</div>
+          <div class="eyebrow"><span class="spark">✳</span> Maths made fun</div>
           <h1>Maths made easy.<br>Confidence that <span class="accent">adds up.</span></h1>
           <p class="hero-copy">Learn mathematics with Dr. Kevwe Ajewole. Explore clear lessons, practice at your pace, and discover how maths connects to everyday life.</p>
           <div class="hero-actions">
@@ -510,10 +514,8 @@
         <div class="hero-art" aria-label="Illustration of a book and a featured lesson">
           <div class="art-orbit"></div>
           <div class="art-card">
-            <div class="art-card-top"><span>YOUR NEXT LITTLE WIN</span><strong>01 / 03</strong></div>
             <div class="lesson-illustration">
-              <span class="floating-star">✦</span>
-              <div class="book"><svg viewBox="0 0 48 48" fill="none"><path d="M9 10.5c5.8-2.2 11-.9 15 2.1v25c-4-3-9.2-4.3-15-2.1v-25Z" stroke="white" stroke-width="2.5" stroke-linejoin="round"/><path d="M39 10.5c-5.8-2.2-11-.9-15 2.1v25c4-3 9.2-4.3 15-2.1v-25Z" stroke="white" stroke-width="2.5" stroke-linejoin="round"/><path d="M13 16c3-.8 5.8-.5 8 1M13 21c3-.8 5.8-.5 8 1m14-6c-3-.8-5.8-.5-8 1m8 4c-3-.8-5.8-.5-8 1" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+              <img src="images/kids.jpg" alt="Children learning together in a classroom">
             </div>
             <div class="art-card-bottom">
               <div><strong>Make curiosity a habit</strong><span>Just a few minutes a day</span></div>
@@ -539,6 +541,15 @@
           <a class="text-link" href="?view=videos">See more videos →</a>
         </div>
         <div class="video-grid" id="videoGrid"></div>
+      </div>
+    </section>
+
+    <section class="section articles-section" id="articles">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><span class="section-kicker">Ideas to explore</span><h2>Articles</h2><p>Read ideas, stories, and helpful tips from KAMATHS.</p></div>
+        </div>
+        <div class="article-list" id="articleList" aria-live="polite"></div>
       </div>
     </section>
 
@@ -849,24 +860,22 @@
     <section class="about-section" id="about">
       <div class="wrap about-grid">
         <div class="about-portrait" aria-label="Dr. Kevwe Ajewole in a mathematics learning setting">
-          <img class="about-photo" src="images/kevwe.png" alt="Dr. Kevwe Ajewole seated beside mathematics books and a mathematics poster">
+          <img class="about-photo" src="images/kev.jpg" alt="Dr. Kevwe Ajewole seated at a desk">
           <div class="portrait-label">Your friendly maths guide 👋</div>
         </div>
         <div class="about-copy">
           <span class="section-kicker">About me</span>
           <h2>Meet your guide to mastering mathematics.</h2>
-          <p>👩🏽‍🏫 Hi, I’m <strong>Dr. Kevwe Ajewole</strong> — your friendly guide to mastering mathematics. With over <strong>10 years of teaching experience</strong>, I’ve helped hundreds of students turn fear of numbers into confidence and success.</p>
-          <p>My teaching style is built on <strong>patience, clarity, and creativity</strong>. I don’t just teach formulas — I show you how maths connects to real life, so you truly understand and enjoy learning. Whether you’re preparing for exams or just want to sharpen your skills, I’ll walk with you every step of the way 🚀.</p>
+          <p>👩🏽‍🏫 Hi, I’m <strong>Dr. KA</strong>. My teaching style is built on making maths fun, understandable, and applicable.</p>
+          <p>I received my secondary school education on scholarship at the Gifted Children School in Suleja, Niger State. I hold a PhD in Mathematics and have over <strong>20 years of experience</strong> teaching maths at the elementary, middle school, and tertiary levels.</p>
           <h3>📜 Qualifications &amp; Achievements</h3>
           <ul>
-            <li>🎓 B.Sc. Industrial Mathematics, Delta State University</li>
-            <li>🎓 M.Sc. Industrial Mathematics, University of Benin</li>
             <li>🎓 Dr. Industrial Mathematics, University of Benin</li>
             <li>🎓 Currently a lecturer at Federal University Oye Ekiti</li>
             <li>📜 Certified Online Instructor (Google Educator Program)</li>
           </ul>
           <p>🌟 My mission is simple: to make maths <strong>easy, fun, and empowering</strong>. Join me, and together we’ll unlock the beauty of mathematics ✨.</p>
-          <div class="about-signoff">Let’s make maths make sense,<br><span style="color:var(--purple)">Dr. Kevwe Ajewole</span></div>
+          <div class="about-signoff">Let’s make maths make sense,<br><span style="color:var(--purple)">Dr. KA</span></div>
         </div>
       </div>
     </section>
@@ -886,7 +895,7 @@
 
   <footer>
     <div class="wrap footer-row">
-      <a class="brand" href="index.html#home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 14 9l5.5 2-5.5 2-2 5.5L10 13l-5.5-2L10 9l2-5.5Z" fill="currentColor"/></svg></span> KMATHS<span style="color:var(--purple)">.</span></a>
+      <a class="brand" href="index.html#home"><span class="brand-mark" aria-hidden="true"><img src="images/logo.jpg" alt=""></span> KAMATHS<span style="color:var(--purple)">.</span></a>
       <span class="footer-admin-trigger" id="adminTrigger" role="button" tabindex="0" aria-label="Made for curious minds, everywhere. © 2026">Made for curious minds, everywhere. © <span id="copyrightYear">2026</span></span>
       <a class="text-link" href="index.html#home">Back to top ↑</a>
     </div>
@@ -894,7 +903,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="admin-overlay" id="adminOverlay" hidden>
     <section class="admin-panel" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
-      <div class="admin-heading"><div><span class="section-kicker">KMATHS dashboard</span><h2 id="adminTitle">Manage your website</h2></div><button class="admin-close" id="adminClose" aria-label="Close dashboard">×</button></div>
+      <div class="admin-heading"><div><span class="section-kicker">KAMATHS dashboard</span><h2 id="adminTitle">Manage your website</h2></div><button class="admin-close" id="adminClose" aria-label="Close dashboard">×</button></div>
       <div class="admin-login" id="adminLogin">
         <p class="admin-note">Sign in with your Supabase Auth email and password. Only an account marked as an admin can manage shared site content.</p>
         <form class="admin-auth-form" id="adminLoginForm">
@@ -926,19 +935,30 @@
           <input name="subject" placeholder="Subject (e.g. ALGEBRA)" required>
           <input name="length" placeholder="Length (e.g. 8 min)">
           <input name="url" type="url" placeholder="YouTube video link (watch or youtu.be)" required>
-          <p class="admin-note full">Add a direct video link, such as youtube.com/watch?v=… or youtu.be/… . Learners can play it here without leaving KMATHS.</p>
+          <p class="admin-note full">Add a direct video link, such as youtube.com/watch?v=… or youtu.be/… . Learners can play it here without leaving KAMATHS.</p>
           <textarea class="full" name="description" placeholder="Short description" required></textarea>
           <button class="btn btn-primary btn-small" type="submit">Add video</button>
         </form>
         <div class="admin-list" id="adminVideoList"></div>
       </section>
+      <section class="admin-section"><h3>Add an article</h3>
+        <form class="admin-form" id="articleForm">
+          <input class="full" name="title" placeholder="Article title" required>
+          <textarea class="full" name="summary" placeholder="Short introduction or summary" required></textarea>
+          <textarea class="full" name="body" placeholder="Article text" required></textarea>
+          <button class="btn btn-primary btn-small" type="submit">Publish article</button>
+        </form>
+        <div class="admin-list" id="adminArticleList"></div>
+      </section>
       <section class="admin-section"><h3>Add a follow-up question &amp; answer</h3>
         <form class="admin-form" id="questionForm">
           <select name="grade" aria-label="School level"><option value="elementary">Elementary School</option><option value="middle">Middle School</option><option value="tertiary">Tertiary</option></select>
+          <input name="topic" placeholder="Topic (e.g. Fractions, Algebra)" aria-label="Question topic" required>
           <input class="full" name="question" placeholder="Question" required>
           <textarea class="full" name="answer" placeholder="Answer (shown when a learner asks to reveal it)" required></textarea>
           <button class="btn btn-primary btn-small" type="submit">Add question</button>
         </form>
+        <p class="admin-note">Questions are grouped by topic on each school-level practice page.</p>
         <div class="admin-list" id="adminQuestionList"></div>
       </section>
       </div>
@@ -954,21 +974,26 @@
 
     const seedQuestions = {
       elementary: [
-        { question: "Maya has 3 bags with 4 apples in each bag. How many apples does she have altogether?", answer: "3 × 4 = 12 apples. Equal groups are a great way to think about multiplication." },
-        { question: "Which planet do we live on, and what is its star called?", answer: "We live on Earth, and our star is the Sun." },
-        { question: "A book has 20 pages. You read 7. How many pages are left?", answer: "20 − 7 = 13 pages left." }
+        { topic: "Multiplication", question: "Maya has 3 bags with 4 apples in each bag. How many apples does she have altogether?", answer: "3 × 4 = 12 apples. Equal groups are a great way to think about multiplication." },
+        { topic: "Earth & Space", question: "Which planet do we live on, and what is its star called?", answer: "We live on Earth, and our star is the Sun." },
+        { topic: "Subtraction", question: "A book has 20 pages. You read 7. How many pages are left?", answer: "20 − 7 = 13 pages left." }
       ],
       middle: [
-        { question: "Solve for x: 3x + 5 = 20.", answer: "Subtract 5 from both sides: 3x = 15. Divide by 3: x = 5." },
-        { question: "What is the difference between weather and climate?", answer: "Weather describes short-term atmospheric conditions. Climate is the long-term pattern of weather in a place." },
-        { question: "A triangle has angles of 45° and 65°. What is the third angle?", answer: "A triangle's angles add to 180°. So 180° − 45° − 65° = 70°." }
+        { topic: "Algebra", question: "Solve for x: 3x + 5 = 20.", answer: "Subtract 5 from both sides: 3x = 15. Divide by 3: x = 5." },
+        { topic: "Weather & Climate", question: "What is the difference between weather and climate?", answer: "Weather describes short-term atmospheric conditions. Climate is the long-term pattern of weather in a place." },
+        { topic: "Geometry", question: "A triangle has angles of 45° and 65°. What is the third angle?", answer: "A triangle's angles add to 180°. So 180° − 45° − 65° = 70°." }
       ],
       tertiary: [
-        { question: "In a study, what is the purpose of a control group?", answer: "It provides a baseline for comparison, helping researchers see whether the treatment or independent variable caused an observed effect." },
-        { question: "If f(x) = x² − 4x, what is f′(x)?", answer: "Using the power rule, f′(x) = 2x − 4." },
-        { question: "What does opportunity cost mean in economics?", answer: "It is the value of the next-best alternative you give up when you make a choice." }
+        { topic: "Research Methods", question: "In a study, what is the purpose of a control group?", answer: "It provides a baseline for comparison, helping researchers see whether the treatment or independent variable caused an observed effect." },
+        { topic: "Calculus", question: "If f(x) = x² − 4x, what is f′(x)?", answer: "Using the power rule, f′(x) = 2x − 4." },
+        { topic: "Economics", question: "What does opportunity cost mean in economics?", answer: "It is the value of the next-best alternative you give up when you make a choice." }
       ]
     };
+    const seedTopicByQuestion = new Map(Object.values(seedQuestions).flat().map(item => [item.question, item.topic]));
+    function getQuestionTopic(item) {
+      if (typeof item.topic === "string" && item.topic.trim()) return item.topic.trim();
+      return seedTopicByQuestion.get(item.question) || "General";
+    }
     const seedThoughts = [
       "Every difficult problem becomes easier when you take it one step at a time.",
       "A mistake is not a stop sign; it is a clue about what to try next.",
@@ -991,23 +1016,34 @@
     let isSiteAdmin = false;
     let authRevision = 0;
     let checkingAdminUserId = null;
-    let siteData = { videos: seedVideos, questions: seedQuestions, thoughts: seedThoughts, teaser: { question: "What has keys but can't open a lock?", hint: "Think it through—it's something you might use every day.", answer: "A piano! 🎹 It has plenty of keys, just not the lock-opening kind." } };
+    function isValidArticle(article) {
+      return Boolean(article && typeof article === "object" && !Array.isArray(article)
+        && typeof article.title === "string" && typeof article.summary === "string"
+        && typeof article.body === "string"
+        && (article.publishedAt === undefined || typeof article.publishedAt === "string"));
+    }
+    let siteData = { videos: seedVideos, articles: [], questions: seedQuestions, thoughts: seedThoughts, teaser: { question: "What has keys but can't open a lock?", hint: "Think it through—it's something you might use every day.", answer: "A piano! 🎹 It has plenty of keys, just not the lock-opening kind." } };
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
       if (saved && typeof saved === "object") {
         if (Array.isArray(saved.videos)) siteData.videos = saved.videos;
+        if (Array.isArray(saved.articles)) {
+          if (saved.articles.every(isValidArticle)) siteData.articles = saved.articles;
+          else console.error("Could not read KAMATHS saved articles because their format is invalid.");
+        }
         if (saved.questions && typeof saved.questions === "object") siteData.questions = saved.questions;
         if (Array.isArray(saved.thoughts) && saved.thoughts.length) siteData.thoughts = saved.thoughts.slice(0, 100);
         if (saved.teaser && typeof saved.teaser === "object") siteData.teaser = { ...siteData.teaser, ...saved.teaser };
       }
     } catch (error) {
-      console.error("Could not read KMATHS saved content.", error);
+      console.error("Could not read KAMATHS saved content.", error);
     }
     let lessons = siteData.videos;
     let revisionQuestions = siteData.questions;
     let lastSavedSiteData = JSON.parse(JSON.stringify(siteData));
     function renderSiteContent() {
       renderLessons(videoGrid);
+      renderArticles();
       renderQuestion();
       renderTeaser();
       showDailyThought();
@@ -1026,7 +1062,7 @@
           .from("site_content")
           .upsert({ id: "main", content: siteData }, { onConflict: "id" });
         if (error) {
-          console.error("Could not save KMATHS content to Supabase.", error);
+          console.error("Could not save KAMATHS content to Supabase.", error);
           siteData = JSON.parse(JSON.stringify(lastSavedSiteData));
           lessons = siteData.videos;
           revisionQuestions = siteData.questions;
@@ -1045,7 +1081,7 @@
         }
         return true;
       } catch (error) {
-        console.error("Could not save KMATHS content to Supabase.", error);
+        console.error("Could not save KAMATHS content to Supabase.", error);
         siteData = JSON.parse(JSON.stringify(lastSavedSiteData));
         lessons = siteData.videos;
         revisionQuestions = siteData.questions;
@@ -1058,9 +1094,24 @@
 
     const videoGrid = document.getElementById("videoGrid");
     const detailPage = document.getElementById("detailPage");
+    const articleList = document.getElementById("articleList");
     function escapeHTML(value) {
       return String(value).replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
     }
+    function renderArticles() {
+      if (!siteData.articles.length) {
+        articleList.innerHTML = '<p class="article-empty">New articles are on the way. Check back soon!</p>';
+        return;
+      }
+      articleList.innerHTML = siteData.articles.map(article => {
+        const publishedAt = new Date(article.publishedAt);
+        const dateLabel = Number.isNaN(publishedAt.getTime())
+          ? "KAMATHS article"
+          : publishedAt.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+        return `<article class="article-card"><time datetime="${escapeHTML(article.publishedAt || "")}">${escapeHTML(dateLabel)}</time><h3>${escapeHTML(article.title)}</h3><p class="article-summary">${escapeHTML(article.summary)}</p><p class="article-body">${escapeHTML(article.body)}</p></article>`;
+      }).reverse().join("");
+    }
+    renderArticles();
     function getYouTubeVideoId(value) {
       try {
         const url = new URL(value);
@@ -1182,7 +1233,8 @@
       questionIndex %= list.length;
       document.getElementById("revealAnswer").disabled = false;
       document.getElementById("nextQuestion").disabled = false;
-      document.getElementById("questionCount").textContent = `QUESTION ${questionIndex + 1} OF ${list.length} · ${currentGrade === "middle" ? "MIDDLE SCHOOL" : currentGrade === "tertiary" ? "TERTIARY" : "ELEMENTARY SCHOOL"}`;
+      const topic = getQuestionTopic(list[questionIndex]);
+      document.getElementById("questionCount").textContent = `QUESTION ${questionIndex + 1} OF ${list.length} · ${topic.toUpperCase()} · ${currentGrade === "middle" ? "MIDDLE SCHOOL" : currentGrade === "tertiary" ? "TERTIARY" : "ELEMENTARY SCHOOL"}`;
       document.getElementById("questionText").textContent = list[questionIndex].question;
       const answer = document.getElementById("answerBox");
       answer.textContent = list[questionIndex].answer;
@@ -1448,7 +1500,7 @@
       const dayNumber = Math.floor(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / 86400000);
       const daily = siteData.thoughts[dayNumber % siteData.thoughts.length];
       document.getElementById("dailyQuote").textContent = `“${daily}”`;
-      document.getElementById("quoteAuthor").textContent = "— KMATHS";
+      document.getElementById("quoteAuthor").textContent = "— KAMATHS";
       const millisecondsUntilMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1).getTime() - today.getTime() + 50;
       clearTimeout(showDailyThought.timer);
       showDailyThought.timer = setTimeout(showDailyThought, millisecondsUntilMidnight);
@@ -1458,8 +1510,9 @@
 
     function renderAdminLists() {
       document.getElementById("adminVideoList").innerHTML = siteData.videos.map((video, index) => `<div class="admin-list-item"><span>${escapeHTML(video.title)}</span><button class="admin-remove" type="button" data-remove-video="${index}">Remove</button></div>`).join("");
+      document.getElementById("adminArticleList").innerHTML = siteData.articles.map((article, index) => `<div class="admin-list-item"><span>${escapeHTML(article.title)}</span><button class="admin-remove" type="button" data-remove-article="${index}">Remove</button></div>`).join("");
       const gradeNames = { elementary: "Elementary", middle: "Middle", tertiary: "Tertiary" };
-      document.getElementById("adminQuestionList").innerHTML = Object.entries(siteData.questions).flatMap(([grade, questions]) => (Array.isArray(questions) ? questions : []).map((item, index) => `<div class="admin-list-item"><span>${gradeNames[grade] || escapeHTML(grade)} · ${escapeHTML(item.question)}</span><button class="admin-remove" type="button" data-remove-question="${grade}" data-question-index="${index}">Remove</button></div>`)).join("");
+      document.getElementById("adminQuestionList").innerHTML = Object.entries(siteData.questions).flatMap(([grade, questions]) => (Array.isArray(questions) ? questions : []).map((item, index) => `<div class="admin-list-item"><span>${gradeNames[grade] || escapeHTML(grade)} · ${escapeHTML(getQuestionTopic(item))} · ${escapeHTML(item.question)}</span><button class="admin-remove" type="button" data-remove-question="${grade}" data-question-index="${index}">Remove</button></div>`)).join("");
       document.getElementById("thoughtCount").textContent = `(${siteData.thoughts.length}/100)`;
     }
 
@@ -2090,35 +2143,42 @@
       if (view === "game") {
         document.body.classList.add("game-mode");
         document.body.classList.add("racer-mode");
-        document.title = "Math Racer — KMATHS";
+        document.title = "Math Racer — KAMATHS";
         return;
       }
       if (view === "eat10") {
         document.body.classList.add("game-mode", "eat-ten-mode");
-        document.title = "Eat 10 — KMATHS";
+        document.title = "Eat 10 — KAMATHS";
         return;
       }
       if (view === "alien") {
         document.body.classList.add("game-mode", "alien-mode");
-        document.title = "Alien Math Defense — KMATHS";
+        document.title = "Alien Math Defense — KAMATHS";
         return;
       }
       document.body.classList.add("detail-mode");
       detailPage.hidden = false;
       if (view === "videos") {
-        detailPage.innerHTML = `<a class="detail-back" href="index.html#lessons">← Back to KMATHS</a><span class="section-kicker">Video library</span><h1>Explore all lesson videos.</h1><p class="hero-copy">Choose a lesson and watch it on YouTube. Practice questions are available where included.</p><div class="video-grid" id="detailVideos"></div>`;
+        detailPage.innerHTML = `<a class="detail-back" href="index.html#lessons">← Back to KAMATHS</a><span class="section-kicker">Video library</span><h1>Explore all lesson videos.</h1><p class="hero-copy">Choose a lesson and watch it on YouTube. Practice questions are available where included.</p><div class="video-grid" id="detailVideos"></div>`;
         renderLessons(document.getElementById("detailVideos"));
         detailPage.addEventListener("click", handleLessonClick);
-        document.title = "Lesson videos — KMATHS";
+        document.title = "Lesson videos — KAMATHS";
       } else if (view === "level") {
         const grade = params.get("grade");
         const titles = { elementary: "Elementary School", middle: "Middle School", tertiary: "Tertiary" };
         if (!Object.prototype.hasOwnProperty.call(titles, grade)) {
-          detailPage.innerHTML = `<a class="detail-back" href="index.html#revision">← Back to KMATHS</a><h1>School level not found</h1>`;
+          detailPage.innerHTML = `<a class="detail-back" href="index.html#revision">← Back to KAMATHS</a><h1>School level not found</h1>`;
           return;
         }
         const questions = Array.isArray(siteData.questions[grade]) ? siteData.questions[grade] : [];
-        detailPage.innerHTML = `<a class="detail-back" href="index.html#revision">← Back to revision room</a><span class="section-kicker">Practice at your own pace</span><h1>${titles[grade]} questions</h1><p class="hero-copy">Try each question, then ask to see the answer when you’re ready.</p><div class="detail-questions">${questions.length ? questions.map((item, index) => `<article class="revision-card"><div><div class="question-count">QUESTION ${index + 1} · ${titles[grade].toUpperCase()}</div><p class="question-text">${escapeHTML(item.question)}</p><div class="answer-box" data-detail-answer="${index}" aria-live="polite">${escapeHTML(item.answer)}</div><button class="btn btn-primary btn-small" type="button" data-reveal-detail="${index}">Reveal answer</button></div></article>`).join("") : "<p>New practice questions are on their way.</p>"}</div>`;
+        const topics = new Map();
+        questions.forEach((item, index) => {
+          const topic = getQuestionTopic(item);
+          if (!topics.has(topic)) topics.set(topic, []);
+          topics.get(topic).push({ item, index });
+        });
+        const topicSections = [...topics].map(([topic, entries]) => `<section class="topic-group"><h2>${escapeHTML(topic)}</h2>${entries.map(({ item, index }) => `<article class="revision-card"><div><div class="question-count">QUESTION ${index + 1} · ${escapeHTML(topic.toUpperCase())}</div><p class="question-text">${escapeHTML(item.question)}</p><div class="answer-box" data-detail-answer="${index}" aria-live="polite">${escapeHTML(item.answer)}</div><button class="btn btn-primary btn-small" type="button" data-reveal-detail="${index}">Reveal answer</button></div></article>`).join("")}</section>`).join("");
+        detailPage.innerHTML = `<a class="detail-back" href="index.html#revision">← Back to revision room</a><span class="section-kicker">Practice at your own pace</span><h1>${titles[grade]} questions</h1><p class="hero-copy">Try each question, then ask to see the answer when you’re ready.</p><div class="detail-questions">${questions.length ? topicSections : "<p>New practice questions are on their way.</p>"}</div>`;
         detailPage.onclick = event => {
           const button = event.target.closest("[data-reveal-detail]");
           if (!button) return;
@@ -2126,7 +2186,7 @@
           const visible = answer.classList.toggle("visible");
           button.textContent = visible ? "Hide the answer" : "Reveal answer";
         };
-        document.title = `${titles[grade]} practice — KMATHS`;
+        document.title = `${titles[grade]} practice — KAMATHS`;
       } else {
         detailPage.hidden = true;
         document.body.classList.remove("detail-mode");
@@ -2364,7 +2424,7 @@
           .eq("id", "main")
           .maybeSingle();
         if (error) {
-          console.error("Could not load KMATHS content from Supabase.", error);
+          console.error("Could not load KAMATHS content from Supabase.", error);
           toast("Could not load shared content. Check the Supabase table and read policy.");
           setAdminStatus("Could not load site content. Check the Supabase table and policies.", false);
           return false;
@@ -2374,14 +2434,16 @@
         if (!content || typeof content !== "object" || Array.isArray(content)
           || !Array.isArray(content.videos) || !content.questions || typeof content.questions !== "object"
           || Array.isArray(content.questions) || !Array.isArray(content.thoughts)
+          || (content.articles !== undefined && (!Array.isArray(content.articles) || !content.articles.every(isValidArticle)))
           || !content.teaser || typeof content.teaser !== "object") {
-          console.error("The KMATHS content row has an invalid shape.", content);
+          console.error("The KAMATHS content row has an invalid shape.", content);
           toast("The shared content in Supabase is invalid and could not be displayed.");
-          setAdminStatus("The Supabase content row has an invalid format. Restore a valid KMATHS content object.", false);
+          setAdminStatus("The Supabase content row has an invalid format. Restore a valid KAMATHS content object.", false);
           return false;
         }
         siteData = {
           videos: content.videos,
+          articles: Array.isArray(content.articles) ? content.articles : [],
           questions: content.questions,
           thoughts: content.thoughts.slice(0, 100),
           teaser: { ...siteData.teaser, ...content.teaser }
@@ -2392,13 +2454,13 @@
         try {
           localStorage.setItem(storageKey, JSON.stringify(siteData));
         } catch (cacheError) {
-          console.error("Loaded shared KMATHS content, but could not update the local cache.", cacheError);
+          console.error("Loaded shared KAMATHS content, but could not update the local cache.", cacheError);
         }
         renderSiteContent();
         if (!adminOverlay.hidden) populateAdminForm();
         return true;
       } catch (error) {
-        console.error("Could not reach Supabase while loading KMATHS content.", error);
+        console.error("Could not reach Supabase while loading KAMATHS content.", error);
         toast("Could not reach Supabase to load shared content.");
         setAdminStatus("Could not reach Supabase to load shared content.", false);
         return false;
@@ -2438,7 +2500,7 @@
           .maybeSingle();
         if (revision !== authRevision) return;
         if (error) {
-          console.error("Could not verify the signed-in user's KMATHS role.", error);
+          console.error("Could not verify the signed-in user's KAMATHS role.", error);
           showAdminLogin("Could not verify your admin role. Check the profiles table and its SELECT policy.");
           const { error: signOutError } = await supabaseClient.auth.signOut({ scope: "local" });
           if (signOutError) console.error("Could not sign out after admin-role verification failed.", signOutError);
@@ -2458,7 +2520,7 @@
         await loadSharedSiteContent();
         populateAdminForm();
       } catch (error) {
-        console.error("Could not verify KMATHS administrator access.", error);
+        console.error("Could not verify KAMATHS administrator access.", error);
         showAdminLogin("Could not verify your admin access. Check your Supabase configuration and try again.");
       } finally {
         if (checkingAdminUserId === userId) checkingAdminUserId = null;
@@ -2479,14 +2541,14 @@
           password: form.elements.password.value
         });
         if (error) {
-          console.error("KMATHS admin sign-in failed.", error);
+          console.error("KAMATHS admin sign-in failed.", error);
           setAdminStatus("Sign-in failed. Check your email and password, then try again.", false);
           return;
         }
         form.elements.password.value = "";
         setAdminStatus("Signed in. Checking administrator access…", true);
       } catch (error) {
-        console.error("Could not reach Supabase during KMATHS admin sign-in.", error);
+        console.error("Could not reach Supabase during KAMATHS admin sign-in.", error);
         setAdminStatus("Could not reach Supabase. Check your connection and try again.", false);
       } finally {
         adminLoginSubmit.disabled = false;
@@ -2497,11 +2559,11 @@
       try {
         const { error } = await supabaseClient.auth.signOut();
         if (error) {
-          console.error("KMATHS admin sign-out failed.", error);
+          console.error("KAMATHS admin sign-out failed.", error);
           toast("Could not sign out. Please try again.");
         }
       } catch (error) {
-        console.error("Could not reach Supabase during KMATHS admin sign-out.", error);
+        console.error("Could not reach Supabase during KAMATHS admin sign-out.", error);
         toast("Could not sign out. Please try again.");
       }
     });
@@ -2516,20 +2578,20 @@
         }
         window.setTimeout(() => {
           syncAdminSession(session).catch(error => {
-            console.error("Unexpected error while updating KMATHS admin session.", error);
+            console.error("Unexpected error while updating KAMATHS admin session.", error);
             showAdminLogin("Could not verify your admin access. Check your Supabase configuration.");
           });
         }, 0);
       });
       supabaseClient.auth.getSession().then(({ data, error }) => {
         if (error) {
-          console.error("Could not restore the KMATHS admin session.", error);
+          console.error("Could not restore the KAMATHS admin session.", error);
           setAdminStatus("Could not restore your sign-in. Please sign in again.", false);
           return;
         }
         if (data.session) syncAdminSession(data.session);
       }).catch(error => {
-        console.error("Could not reach Supabase while restoring the KMATHS admin session.", error);
+        console.error("Could not reach Supabase while restoring the KAMATHS admin session.", error);
         setAdminStatus("Could not reach Supabase to restore your sign-in.", false);
       });
       loadSharedSiteContent();
@@ -2578,12 +2640,28 @@
         toast("Lesson video added.");
       }
     });
+    document.getElementById("articleForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      siteData.articles.push({
+        title: form.elements.title.value.trim(),
+        summary: form.elements.summary.value.trim(),
+        body: form.elements.body.value.trim(),
+        publishedAt: new Date().toISOString()
+      });
+      if (await saveSiteData()) {
+        renderArticles();
+        renderAdminLists();
+        form.reset();
+        toast("Article published.");
+      }
+    });
     document.getElementById("questionForm").addEventListener("submit", async event => {
       event.preventDefault();
       const form = event.currentTarget;
       const grade = form.elements.grade.value;
       if (!Array.isArray(siteData.questions[grade])) siteData.questions[grade] = [];
-      siteData.questions[grade].push({ question: form.elements.question.value.trim(), answer: form.elements.answer.value.trim() });
+      siteData.questions[grade].push({ topic: form.elements.topic.value.trim(), question: form.elements.question.value.trim(), answer: form.elements.answer.value.trim() });
       if (await saveSiteData()) {
         renderQuestion();
         renderAdminLists();
@@ -2600,6 +2678,16 @@
         if (new URLSearchParams(location.search).get("view") === "videos") renderLessons(document.getElementById("detailVideos"));
         renderAdminLists();
         toast("Lesson video removed.");
+      }
+    });
+    document.getElementById("adminArticleList").addEventListener("click", async event => {
+      const button = event.target.closest("[data-remove-article]");
+      if (!button) return;
+      siteData.articles.splice(Number(button.dataset.removeArticle), 1);
+      if (await saveSiteData()) {
+        renderArticles();
+        renderAdminLists();
+        toast("Article removed.");
       }
     });
     document.getElementById("adminQuestionList").addEventListener("click", async event => {
